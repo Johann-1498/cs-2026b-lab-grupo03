@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ecorecicla": {
+      "command": "python",
+      "args": ["agentes/mcp/servidor_mcp/ecorecicla_mcp.py"]
+    }
+  }
+}

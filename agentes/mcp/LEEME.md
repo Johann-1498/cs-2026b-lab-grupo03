@@ -1,37 +1,73 @@
-# Lab 11 · Servidor MCP de EcoRecicla AQP — guía de uso y estado
+## Servidor MCP (Lab 11)
 
-Copie esta carpeta (y `.vscode/mcp.json`, `.mcp.json`, `docs/architecture/adr/011-servidor-mcp.md`) sobre la **raíz de su repositorio real**
-(`cs-2026b-lab-grupo03`), el que ya tiene `agentes/` del Lab 10. Ejecute todo **desde la raíz del repositorio**.
+**Laboratorio 11 – Protocolos y conectividad de contexto (MCP)** · Construcción de Software · EPIS-UNSA · 2026-B · Grupo 03 · Caso EcoRecicla AQP.
+El proyecto se publica **una sola vez** como servidor MCP (`agentes/mcp/servidor_mcp/ecorecicla_mcp.py`, SDK oficial `mcp>=2`,
+protocolo 2026-07-28, transporte stdio) y lo consumen VS Code/Copilot, Claude Code, Gemini CLI y el agente del Lab 10.
+Decisión: [ADR-011](docs/architecture/adr/011-servidor-mcp.md).
+
+### Catálogo
+
+| Capacidad | Primitiva | ¿Escribe? |
+|---|---|---|
+| `puntos_usuario(vecino)` | Herramienta | No |
+| `rutas_del_dia(reciclador, fecha)` | Herramienta | No |
+| `buscar_solicitudes(estado, distrito?)` | Herramienta | No |
+| `registrar_solicitud(...)` | Herramienta | Solo crea (`bandeja/SOL-NN.json`) |
+| `ecorecicla://solicitudes/estados`, `ecorecicla://puntos/tabla`, `ecorecicla://adr/{numero}` | Recurso | No |
+| `reporte_distrital`, `revisar_cambio` | Prompt | No |
+
+Detalle y justificación: [catalogo-mcp.md](agentes/mcp/diseno/catalogo-mcp.md).
+
+### Entregables
+
+| Entregable | Archivo | Contenido |
+|---|---|---|
+| E1 – Catálogo | [catalogo-mcp.md](agentes/mcp/diseno/catalogo-mcp.md) | Tabla de primitivas, descripciones previas y por qué la escritura no es irreversible |
+| E2 – Servidor | [ecorecicla_mcp.py](agentes/mcp/servidor_mcp/ecorecicla_mcp.py) · [nucleo.py](agentes/mcp/servidor_mcp/nucleo.py) | Servidor con una sola escritura, salida estructurada y errores que explican cómo corregir |
+| E3 – Pruebas e Inspector | [pruebas/](agentes/mcp/pruebas/) · [inspector.md](agentes/mcp/pruebas/inspector.md) | Pruebas de contrato sin LLM ni red y 3 capturas comentadas |
+| E4 – Agente vía MCP | [herramientas_mcp.py](agentes/mcp/agente/herramientas_mcp.py) · [trayectorias/](agentes/mcp/trayectorias/) | Adaptador para el agente del Lab 10 y trayectoria con aprobación humana |
+| E5 – Host real | [uso-en-host.md](agentes/mcp/uso-en-host.md) | 5 consultas y una aprobación de escritura |
+| E6 – Protocolo | [protocolo.md](agentes/mcp/protocolo.md) · [trazas/](agentes/mcp/trazas/) | Diagrama de secuencia generado, métricas y optimización medida |
+| E7 – Seguridad y bitácora | [seguridad.md](agentes/mcp/seguridad.md) · [bitacora-ia.md](agentes/mcp/bitacora-ia.md) | Auditoría, reglas R6 y R7 nuevas, lista de verificación |
+| E8 – ADR y entrega | [ADR-011](docs/architecture/adr/011-servidor-mcp.md) · esta sección | Decisión, README y etiqueta `v1.1-mcp` |
+
+
+### Cómo conectarlo a un host
 
 ```bash
 pip install -r agentes/mcp/requirements-mcp.txt
-python -m pytest -q agentes/mcp/pruebas              # 52 pruebas esperadas (13 requieren el SDK instalado)
-python agentes/mcp/cliente/explorar.py               # catálogo como lo ve un host
-python agentes/mcp/cliente/auditar.py --tokens       # auditoría + costo de contexto
+python agentes/mcp/cliente/explorar.py                       # el servidor como lo ve un host
+npx @modelcontextprotocol/inspector python agentes/mcp/servidor_mcp/ecorecicla_mcp.py
 ```
 
-## Estado por entregable
+- **VS Code + Copilot (modo agente)**: `.vscode/mcp.json` (incluido).
+- **Claude Code**: `.mcp.json` (incluido) o `claude mcp add ecorecicla -- python agentes/mcp/servidor_mcp/ecorecicla_mcp.py`.
+- **Gemini CLI**: entrada `mcpServers.ecorecicla` en `.gemini/settings.json` con el mismo `command` y `args`.
 
-| Código | Entregable | Estado |
-|---|---|---|
-| E1 | `diseno/catalogo-mcp.md` | ✅ Listo (revíselo y haga commit `E1: catálogo MCP`) |
-| E2 | `servidor_mcp/` (`nucleo.py` + `ecorecicla_mcp.py`) | ✅ Escrito; **falta validar con el SDK real** (ver abajo). Commit `E2: servidor MCP` |
-| E3 | `pruebas/` (13 de contrato + 39 de apoyo) | ✅ Escritas; ⚠️ capturas de Inspector: **usted** (`pruebas/inspector.md`) |
-| E4 | `agente/herramientas_mcp.py` + `trayectorias/consulta-e4.md` | ⚠️ Adaptador listo y probado con cliente falso; **falta cablearlo al agente del Lab 10 y ejecutar la consulta** |
-| E5 | `.vscode/mcp.json`, `.mcp.json`, `uso-en-host.md` | ⚠️ Configs listas; **falta conectar el host y registrar 5 consultas** |
-| E6 | `cliente/espia.py`, `cliente/traza_mcp.py`, `protocolo.md` | ⚠️ Herramientas listas y probadas; **falta generar la traza real, medir y optimizar** |
-| E7 | `cliente/auditar.py` (R1–R7), `seguridad.md`, `bitacora-ia.md` | ⚠️ Auditor y reglas listos; **falta correr sobre `terceros/clima_mcp.py` y completar la bitácora con interacciones reales** |
-| E8 | ADR-011, sección de README, etiqueta | ⚠️ ADR y sección listos (`README-seccion-lab11.md`); **falta pegar en README, `git tag v1.1-mcp` y entregar** |
+La herramienta de escritura pide aprobación humana. Evidencias: [uso-en-host.md](agentes/mcp/uso-en-host.md).
 
-## Lo único que puede fallar al primer intento (SDK v2)
-
-Los imports del SDK están en las primeras líneas de `servidor_mcp/ecorecicla_mcp.py` (con un *fallback*). Si `python agentes/mcp/cliente/explorar.py`
-da `ImportError`, copie las líneas de import del `agroconecta_mcp.py` del archivo de recursos: es lo único que debe cambiar.
-Si el `Client` de su versión expone nombres distintos (`input_schema`, `read_only_hint`, `structured_content`), siga los del Paso 4 de la guía.
-
-## Etiqueta y entrega
+### Pruebas, protocolo y seguridad
 
 ```bash
-git add -A && git commit -m "E8: ADR-011, README y entrega del Lab 11"
-git tag v1.1-mcp && git push origin main --tags
+python -m pytest -q agentes/mcp/pruebas      # contrato sin LLM ni red
+python agentes/mcp/cliente/auditar.py        # auditoría del catálogo (reglas R1–R7)
+python agentes/mcp/cliente/traza_mcp.py      # diagrama de secuencia + métricas desde el tráfico real
 ```
+
+### Diagrama de secuencia (generado desde el tráfico JSON-RPC real)
+
+`![secuencia](agentes/mcp/trazas/secuencia.png)` ← reemplazar con el diagrama generado en E6 ([protocolo.md](agentes/mcp/protocolo.md)).
+
+### Decisión nueva
+
+[ADR-011](docs/architecture/adr/011-servidor-mcp.md): exponer el sistema por MCP con transporte stdio, una sola herramienta de escritura que solo crea,
+y auditoría del catálogo antes de conectar servidores de terceros. Alternativas descartadas: API REST directa y function calling dentro del agente.
+
+### Reflexión sobre el uso de la IA en el Lab 11 (5-8 líneas)
+
+La IA nos ayudó a diseñar y escribir el servidor MCP de EcoRecicla AQP: propuso el catálogo (con 3 herramientas de lectura, 1 de escritura, 3 recursos y 2 prompts), separó la lógica en un núcleo que llama a los servicios reales de src/ y generó las pruebas de contrato, el auditor y el espía de tráfico. 
+Sin embargo, la IA no pudo ejecutar el servidor con el SDK oficial de MCP, así que verificamos nosotros que funcionara: explorar.py descubrió el catálogo correctamente, las pruebas de pytest pasaron, y MCP Inspector mostró la llamada correcta y el error con isError: true. 
+Durante la revisión se detectó que el ADR-011 afirmaba que el servidor solo importaba services.py, cuando el núcleo también importa clases de dominio para armar datos de demostración; se corrigió para que el documento no dijera algo falso. 
+También nos cuidamos de no tratar como medición real los números que la IA obtuvo con un SDK simulado: el costo de contexto lo medimos con el SDK verdadero. 
+La decisión de exponer una sola herramienta de escritura, que solo crea archivos nuevos, se tomó por el equipo por el principio de mínimo privilegio, no la IA. 
+Como conclusión, aprendimos que la IA acelera el trabajo, pero que cada afirmación sobre el comportamiento real debe comprobarse ejecutándola uno mismo.

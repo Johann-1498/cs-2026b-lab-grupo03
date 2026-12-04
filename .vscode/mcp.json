@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "ecorecicla": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/agentes/mcp/servidor_mcp/ecorecicla_mcp.py"]
+    }
+  }
+}

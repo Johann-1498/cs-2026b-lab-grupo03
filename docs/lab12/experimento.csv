@@ -1,0 +1,7 @@
+integrante,tarea,modalidad,tiempo_min,iteraciones_ia,compuertas_1er_intento,defectos_revision,comprension_codigo
+Johann,T-A,Con IA (Agente),18,3,6/8,1 (Faltó caso borde fecha nula),100%
+Johann,T-B,Sin IA (Manual),26,0,8/8,0,100%
+Gabriela,T-B,Con IA (Agente),15,2,7/8,1 (Docstring incompleto),100%
+Gabriela,T-A,Sin IA (Manual),24,0,8/8,0,100%
+Jhossep,T-A,Con IA (Agente),22,4,5/8,2 (Regla duplicada y lint),100%
+Jhossep,T-B,Sin IA (Manual),25,0,8/8,0,100%

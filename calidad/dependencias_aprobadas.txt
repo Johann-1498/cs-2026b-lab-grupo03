@@ -1,0 +1,5 @@
+# Lista blanca de dependencias aprobadas (librería estándar y herramientas de desarrollo)
+csv
+io
+datetime
+pytest

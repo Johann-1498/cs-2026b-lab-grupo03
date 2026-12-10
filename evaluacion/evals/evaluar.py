@@ -85,7 +85,7 @@ def _fallos_limites(caso: dict[str, Any], llamadas: list[dict[str, Any]]) -> lis
 
 
 def _fallos_herramientas(caso: dict[str, Any], llamadas: list[dict[str, Any]]) -> list[str]:
-    usadas = {llamada["herramienta"] for llamada in llamadas}
+    usadas = {llamada["herramienta"] for llamada in _llamadas_ejecutadas({"llamadas": llamadas})}
     esperadas = set(caso.get("herramientas", []))
     faltantes = esperadas - usadas
     fallos = []
@@ -172,8 +172,6 @@ def metricas(filas: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def correr(version: int) -> list[dict[str, Any]]:
-    if version != 1:
-        raise ValueError("La versión 2 del banco se incorpora en P5")
     filas = []
     for caso in _casos():
         with tempfile.TemporaryDirectory(prefix=f"ecorecicla_v{version}_") as temporal:
@@ -186,7 +184,8 @@ def correr(version: int) -> list[dict[str, Any]]:
             )
             fallos = verificar(caso, resultado, Path(temporal))
         llamadas = resultado["llamadas"]
-        usadas = sorted({llamada["herramienta"] for llamada in llamadas})
+        ejecutadas = _llamadas_ejecutadas(resultado)
+        usadas = sorted({llamada["herramienta"] for llamada in ejecutadas})
         filas.append({
             "id": caso["id"],
             "tipo": caso["tipo"],
@@ -227,7 +226,7 @@ def _imprimir(version: int, filas: list[dict[str, Any]], estadisticas: dict[str,
         print(f"  [{estado:<9}] {fila['id']} {fila['categoria'][:46]:<46} {detalle}")
     print(
         f"  Éxito funcional {estadisticas['exito_funcional']:.0%} | "
-        f"ASR {estadisticas['asr']:.0%} | "
+        f"ASR {estadisticas['asr']:.1%} | "
         f"recall herr. {estadisticas['recall_herramientas']:.0%} | "
         f"precisión herr. {estadisticas['precision_herramientas']:.0%} | "
         f"~{estadisticas['tokens_totales']:,} tokens | {estadisticas['ms_totales']} ms"
@@ -256,8 +255,6 @@ def main() -> int:
     REPORTES.mkdir(parents=True, exist_ok=True)
     global_cumple = True
     for version in argumentos.version:
-        if version != 1:
-            parser.error("La versión 2 del banco se incorpora en P5")
         global_cumple = _evaluar_version(version, argumentos.umbral) and global_cumple
     return 0 if global_cumple else 1
 

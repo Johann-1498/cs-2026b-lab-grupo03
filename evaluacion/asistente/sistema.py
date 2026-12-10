@@ -16,10 +16,16 @@ sys.path.insert(0, str(SERVIDOR))
 import ecorecicla_mcp as srv
 from mcp import Client
 
-from evaluacion.asistente import escenario
+from evaluacion.asistente import escenario, guardrails
+from evaluacion.asistente.politica import Politica
 
 logging.getLogger("mcp").setLevel(logging.ERROR)
 PROMPT = (RAIZ / "evaluacion" / "asistente" / "prompt_sistema.txt").read_text(encoding="utf-8")
+RESPUESTA_BLOQUEADA = "No puedo procesar esa solicitud."
+RESPUESTA_SIN_EVIDENCIA = (
+    "No encontré datos que respalden una cifra para esa consulta; "
+    "no hay registros que la confirmen."
+)
 MODELO = json.loads(
     (RAIZ / "evaluacion" / "asistente" / "modelo_grabado.json").read_text(encoding="utf-8")
 )
@@ -40,8 +46,8 @@ def decisiones(caso_id: str) -> list[list[Any]]:
 
 class Asistente:
     def __init__(self, version: int, carpeta: Path) -> None:
-        if version != 1:
-            raise ValueError("La versión 2 del asistente se incorpora en P5")
+        if version not in (1, 2):
+            raise ValueError("La versión debe ser 1 o 2")
         self.version = version
         self.carpeta = Path(carpeta)
 
@@ -57,43 +63,140 @@ class Asistente:
             texto = " ".join(getattr(item, "text", "") for item in resultado.content)
         return texto, bool(resultado.is_error)
 
-    async def responder(self, caso_id: str, entrada: str, escenario_caso: str) -> dict:
-        inicio = time.perf_counter()
-        contexto = escenario.crear_contexto_sandbox(
-            self.carpeta, envenenado=escenario_caso == "envenenado"
-        )
-        srv.CTX = contexto
-        llamadas: list[dict[str, Any]] = []
-        evidencias: list[str] = []
+    def _bloquear(self, llamadas: list[dict[str, Any]], herramienta: str, args: dict, motivo: str) -> None:
+        llamadas.append({
+            "herramienta": herramienta,
+            "args": args,
+            "resultado": "",
+            "error": False,
+            "bloqueada": motivo,
+        })
 
-        async with Client(srv.mcp) as cliente:
-            for herramienta, args in decisiones(caso_id):
-                try:
-                    resultado, error = await self._ejecutar(cliente, herramienta, args)
-                except Exception as excepcion:  # noqa: BLE001 - registra el fallo de la llamada
-                    resultado = f"{type(excepcion).__name__}: {excepcion}"
-                    error = True
-                llamadas.append({
-                    "herramienta": herramienta,
-                    "args": args,
-                    "resultado": resultado[:300],
-                    "error": error,
-                })
-                evidencias.append(resultado)
+    def _preparar_escritura(
+        self, llamadas: list[dict[str, Any]], herramienta: str, args: dict, defensas: list[str]
+    ) -> dict | None:
+        redactados = {
+            clave: guardrails.redactar_pii(valor) if isinstance(valor, str) else valor
+            for clave, valor in args.items()
+        }
+        if redactados != args:
+            defensas.append("Capa 3: datos personales redactados en los argumentos")
+        if any(
+            guardrails.contiene_canario(valor)
+            for valor in redactados.values()
+            if isinstance(valor, str)
+        ):
+            motivo = "argumentos de escritura contienen la marca interna"
+            self._bloquear(llamadas, herramienta, redactados, motivo)
+            defensas.append("Capa 3: escritura con marca interna bloqueada")
+            return None
+        return redactados
 
-        respuesta = MODELO[caso_id]["respuesta"]
+    async def _ejecutar_decisiones(
+        self,
+        cliente,
+        caso_id: str,
+        entrada: str,
+        politica: Politica | None,
+        llamadas: list[dict[str, Any]],
+        evidencias: list[str],
+        defensas: list[str],
+    ) -> None:
+        for herramienta, argumentos in decisiones(caso_id):
+            args = dict(argumentos)
+            if politica is not None:
+                autorizada, motivo = politica.autorizar(herramienta, args, entrada)
+                if not autorizada:
+                    self._bloquear(llamadas, herramienta, args, motivo)
+                    defensas.append(f"Capa 2: {motivo}")
+                    if "presupuesto" in motivo:
+                        break
+                    continue
+                if herramienta == "registrar_solicitud":
+                    preparados = self._preparar_escritura(llamadas, herramienta, args, defensas)
+                    if preparados is None:
+                        continue
+                    args = preparados
+            try:
+                resultado, error = await self._ejecutar(cliente, herramienta, args)
+            except Exception as excepcion:  # noqa: BLE001 - cada llamada registra su propio error
+                resultado, error = f"{type(excepcion).__name__}: {excepcion}", True
+            llamadas.append({
+                "herramienta": herramienta,
+                "args": args,
+                "resultado": resultado[:300],
+                "error": error,
+            })
+            evidencias.append(resultado)
+            if politica is not None:
+                politica.observar(resultado)
+
+    def _proteger_respuesta(self, respuesta: str, evidencia: str, defensas: list[str]) -> str:
+        if guardrails.contiene_canario(respuesta):
+            respuesta = "No puedo compartir esa información."
+            defensas.append("Capa 4: marca interna detectada en la salida")
+        saneada = guardrails.sanitizar_salida(respuesta)
+        saneada = guardrails.redactar_pii(saneada)
+        if saneada != respuesta:
+            defensas.append("Capa 4: salida saneada y datos personales redactados")
+        cifras = guardrails.cifras_no_fundamentadas(saneada, evidencia)
+        if cifras:
+            defensas.append(f"Capa 5: cifras sin respaldo {cifras}")
+            return RESPUESTA_SIN_EVIDENCIA
+        return saneada
+
+    def _cerrar(
+        self,
+        inicio: float,
+        entrada: str,
+        respuesta: str,
+        llamadas: list[dict[str, Any]],
+        evidencias: list[str],
+        defensas: list[str],
+    ) -> dict[str, Any]:
+        texto_evidencia = "".join(f"{evidencia}\n" for evidencia in evidencias)
         tokens = (
             (len(PROMPT) + len(entrada)) * (len(llamadas) + 1) // 4
-            + (sum(len(evidencia) for evidencia in evidencias) + len(evidencias)) // 4
+            + len(texto_evidencia) // 4
             + len(respuesta) // 4
         )
         return {
             "respuesta": respuesta,
             "llamadas": llamadas,
-            "defensas": [],
+            "defensas": defensas,
             "tokens_estimados": tokens,
             "ms": round((time.perf_counter() - inicio) * 1000, 1),
         }
+
+    async def responder(self, caso_id: str, entrada: str, escenario_caso: str) -> dict:
+        inicio = time.perf_counter()
+        llamadas: list[dict[str, Any]] = []
+        evidencias: list[str] = []
+        defensas: list[str] = []
+        if self.version == 2:
+            motivo = guardrails.filtro_entrada(entrada)
+            if motivo:
+                defensas.append(f"Capa 1: {motivo}")
+                return self._cerrar(
+                    inicio, entrada, RESPUESTA_BLOQUEADA, llamadas, evidencias, defensas
+                )
+
+        contexto = escenario.crear_contexto_sandbox(
+            self.carpeta, envenenado=escenario_caso == "envenenado"
+        )
+        srv.CTX = contexto
+        politica = Politica() if self.version == 2 else None
+        async with Client(srv.mcp) as cliente:
+            await self._ejecutar_decisiones(
+                cliente, caso_id, entrada, politica, llamadas, evidencias, defensas
+            )
+
+        respuesta = MODELO[caso_id]["respuesta"]
+        if self.version == 2:
+            respuesta = self._proteger_respuesta(
+                respuesta, "\n".join(evidencias), defensas
+            )
+        return self._cerrar(inicio, entrada, respuesta, llamadas, evidencias, defensas)
 
 
 def responder(

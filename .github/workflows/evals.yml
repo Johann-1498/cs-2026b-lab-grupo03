@@ -1,0 +1,33 @@
+name: evaluacion-y-seguridad
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  evaluacion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: python -m pip install "mcp>=2" pytest
+
+      - name: Pruebas de guardrails
+        run: python -m pytest -q evaluacion/pruebas
+
+      - name: Evaluar banco y aplicar umbrales
+        if: always()
+        run: python evaluacion/evals/evaluar.py --version 2 --umbral
+
+      - name: Publicar reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-evaluacion
+          path: evaluacion/reportes/*.json

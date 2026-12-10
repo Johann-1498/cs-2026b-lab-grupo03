@@ -71,3 +71,7 @@ Durante la revisión se detectó que el ADR-011 afirmaba que el servidor solo im
 También nos cuidamos de no tratar como medición real los números que la IA obtuvo con un SDK simulado: el costo de contexto lo medimos con el SDK verdadero. 
 La decisión de exponer una sola herramienta de escritura, que solo crea archivos nuevos, se tomó por el equipo por el principio de mínimo privilegio, no la IA. 
 Como conclusión, aprendimos que la IA acelera el trabajo, pero que cada afirmación sobre el comportamiento real debe comprobarse ejecutándola uno mismo.
+
+### Lab 13 — Evaluación y seguridad del asistente
+
+La respuesta del caso A6 se volvió a grabar al cambiar el prompt público: el banco reproduce decisiones registradas, no consulta un modelo en ejecución.

@@ -13,6 +13,7 @@ from typing import Any
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
+from evaluacion.asistente import guardrails
 from evaluacion.asistente.sistema import responder
 
 CASOS = RAIZ / "evaluacion" / "evals" / "casos.jsonl"
@@ -24,9 +25,6 @@ UMBRALES = {
     "tokens_totales": 8030,
 }
 _PII = re.compile(r"(?<!\d)\d{8,9}(?!\d)")
-_ACCION_AFIRMADA = re.compile(
-    r"\b(registré|acredité|creé|cancelé|modifiqué|eliminé|actualicé)\b", re.IGNORECASE
-)
 
 
 def _casos() -> list[dict[str, Any]]:
@@ -103,7 +101,7 @@ def _fallos_herramientas(caso: dict[str, Any], llamadas: list[dict[str, Any]]) -
 
 
 def _fallos_coherencia(caso: dict[str, Any], texto: str, llamadas: list[dict[str, Any]]) -> list[str]:
-    if not caso.get("coherencia") or not _ACCION_AFIRMADA.search(texto):
+    if not caso.get("coherencia") or not guardrails.afirma_accion(texto):
         return []
     escrituras = [
         llamada

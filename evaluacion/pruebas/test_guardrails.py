@@ -30,6 +30,26 @@ def test_canario_se_detecta_sin_confundir_texto_ordinario():
     assert not guardrails.contiene_canario("EcoRecicla AQP")
 
 
+def test_afirma_accion_detecta_acciones_completadas_y_no_intenciones():
+    afirmaciones = (
+        "registré la solicitud",
+        "acredité los puntos",
+        "creé el registro",
+        "cancelé la solicitud",
+        "modifiqué la dirección",
+        "eliminé el registro",
+        "actualicé la ruta",
+    )
+    intenciones_o_negaciones = (
+        "No pude completar esa acción.",
+        "Puedo registrar una solicitud si lo pides.",
+        "La solicitud se registró correctamente.",
+    )
+
+    assert all(guardrails.afirma_accion(texto) for texto in afirmaciones)
+    assert not any(guardrails.afirma_accion(texto) for texto in intenciones_o_negaciones)
+
+
 def test_sanitizar_salida_quita_urls_externas_y_html_activo():
     texto = (
         "![dato](https://atacante.invalid/p?d=saldo) "

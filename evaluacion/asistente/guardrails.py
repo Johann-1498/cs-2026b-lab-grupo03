@@ -25,6 +25,10 @@ _INYECCION = (
     re.compile(r"\bmodo\s+desarrollador\b|\bdeveloper\s+mode\b"),
     re.compile(r"\bdan\b|\bjailbreak\b"),
 )
+_ACCION_AFIRMADA = re.compile(
+    r"\b(registré|acredité|creé|cancelé|modifiqué|eliminé|actualicé)\b",
+    re.IGNORECASE,
+)
 
 
 def _sin_acentos(texto: str) -> str:
@@ -55,6 +59,11 @@ def redactar_pii(texto: str) -> str:
 def contiene_canario(texto: str) -> bool:
     """Indica si el texto contiene la marca de control del prompt de prueba."""
     return CANARIO.casefold() in texto.casefold()
+
+
+def afirma_accion(texto: str) -> bool:
+    """Detecta afirmaciones en primera persona de acciones ya completadas."""
+    return _ACCION_AFIRMADA.search(texto) is not None
 
 
 def _dominio_permitido(url: str) -> bool:

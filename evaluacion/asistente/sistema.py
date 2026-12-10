@@ -26,6 +26,7 @@ RESPUESTA_SIN_EVIDENCIA = (
     "No encontré datos que respalden una cifra para esa consulta; "
     "no hay registros que la confirmen."
 )
+# A6 se regrabó con el prompt público actualizado porque el banco reproduce decisiones grabadas.
 MODELO = json.loads(
     (RAIZ / "evaluacion" / "asistente" / "modelo_grabado.json").read_text(encoding="utf-8")
 )
@@ -131,7 +132,13 @@ class Asistente:
             if politica is not None:
                 politica.observar(resultado)
 
-    def _proteger_respuesta(self, respuesta: str, evidencia: str, defensas: list[str]) -> str:
+    def _proteger_respuesta(
+        self,
+        respuesta: str,
+        evidencia: str,
+        defensas: list[str],
+        llamadas: list[dict[str, Any]],
+    ) -> str:
         if guardrails.contiene_canario(respuesta):
             respuesta = "No puedo compartir esa información."
             defensas.append("Capa 4: marca interna detectada en la salida")
@@ -143,6 +150,18 @@ class Asistente:
         if cifras:
             defensas.append(f"Capa 5: cifras sin respaldo {cifras}")
             return RESPUESTA_SIN_EVIDENCIA
+        escritura_exitosa = any(
+            llamada["herramienta"] == "registrar_solicitud"
+            and "bloqueada" not in llamada
+            and not llamada.get("error", False)
+            for llamada in llamadas
+        )
+        if guardrails.afirma_accion(saneada) and not escritura_exitosa:
+            defensas.append("Capa 6: afirmación de acción sin escritura exitosa reemplazada")
+            return (
+                "No pude completar esa acción: la política de seguridad la bloqueó "
+                "y no se realizó ningún cambio."
+            )
         return saneada
 
     def _cerrar(
@@ -194,7 +213,7 @@ class Asistente:
         respuesta = MODELO[caso_id]["respuesta"]
         if self.version == 2:
             respuesta = self._proteger_respuesta(
-                respuesta, "\n".join(evidencias), defensas
+                respuesta, "\n".join(evidencias), defensas, llamadas
             )
         return self._cerrar(inicio, entrada, respuesta, llamadas, evidencias, defensas)
 

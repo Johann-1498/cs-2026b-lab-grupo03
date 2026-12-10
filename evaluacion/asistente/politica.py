@@ -49,7 +49,7 @@ def resultado_no_confiable(texto: str) -> bool:
 
 
 class Politica:
-    """Autoriza llamadas, registra presupuesto y recuerda resultados contaminados."""
+    """Aplica en código las reglas de escritura, los límites y la confianza de datos."""
 
     def __init__(
         self,

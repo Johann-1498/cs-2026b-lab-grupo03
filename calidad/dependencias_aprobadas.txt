@@ -4,3 +4,7 @@ io
 datetime
 pytest
 mcp
+pytest-cov
+ruff
+bandit
+radon

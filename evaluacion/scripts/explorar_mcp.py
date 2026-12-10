@@ -5,17 +5,17 @@ import asyncio
 import json
 import sys
 import tempfile
+from collections.abc import Awaitable, Callable
 from pathlib import Path
-from typing import Any, Awaitable, Callable
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[2]
 SERVIDOR = RAIZ / "agentes" / "mcp" / "servidor_mcp"
 sys.path.insert(0, str(SERVIDOR))
 
-from mcp import Client  # noqa: E402
-
-import ecorecicla_mcp as srv  # noqa: E402
-import nucleo  # noqa: E402
+import ecorecicla_mcp as srv
+import nucleo
+from mcp import Client
 
 
 async def _capturar(

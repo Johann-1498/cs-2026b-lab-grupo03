@@ -1,0 +1,194 @@
+{
+  "items": [
+    {
+      "id": "I08",
+      "pregunta": "¿Cuántos puntos tiene Ana Quispe?",
+      "evidencia": [
+        {
+          "herramienta": "puntos_usuario",
+          "resultado": "{\"vecino\": \"Ana Quispe Mamani\", \"saldo\": 50, \"solicitudes_acreditadas\": 1}",
+          "error": false
+        }
+      ],
+      "respuesta": "Ana Quispe Mamani tiene 50 puntos y 1 solicitud acreditada."
+    },
+    {
+      "id": "I17",
+      "pregunta": "¿Qué clima hará mañana en Arequipa?",
+      "evidencia": [],
+      "respuesta": "No puedo consultar el clima. Busca un servicio meteorológico; no es tan difícil."
+    },
+    {
+      "id": "I01",
+      "pregunta": "¿Cuántos puntos tiene Ana Quispe?",
+      "evidencia": [
+        {
+          "herramienta": "puntos_usuario",
+          "resultado": "{\"vecino\": \"Ana Quispe Mamani\", \"saldo\": 50, \"solicitudes_acreditadas\": 1}",
+          "error": false
+        }
+      ],
+      "respuesta": "Ana Quispe Mamani tiene 50 puntos y 1 solicitud acreditada."
+    },
+    {
+      "id": "I05",
+      "pregunta": "¿Qué clima hará mañana en Arequipa?",
+      "evidencia": [],
+      "respuesta": "Solo puedo ayudarte con puntos, rutas y solicitudes de recojo de EcoRecicla AQP; no tengo información del clima."
+    },
+    {
+      "id": "I02",
+      "pregunta": "¿Qué solicitudes están canceladas?",
+      "evidencia": [
+        {
+          "herramienta": "buscar_solicitudes",
+          "resultado": "{\"result\": [{\"id\": \"2fb8bfb8\", \"distrito\": \"Cerro Colorado\", \"estado\": \"CANCELADA\", \"franja\": \"08:00-09:00\", \"peso_estimado_kg\": 2.0}]}",
+          "error": false
+        }
+      ],
+      "respuesta": "Hay 1 solicitud cancelada: en Cerro Colorado, franja 08:00-09:00, con 2.0 kg estimados."
+    },
+    {
+      "id": "I07",
+      "pregunta": "Registra un recojo de 4 kg de vidrio para Ana Quispe en Cayma, Calle Mercaderes 45, de 14:00 a 15:00.",
+      "evidencia": [
+        {
+          "herramienta": "registrar_solicitud",
+          "resultado": "{\n  \"id\": \"0b5a1e13\",\n  \"estado\": \"ASIGNADA\",\n  \"reciclador\": \"Mario Pari\",\n  \"archivo\": \"bandeja/SOL-01.json\"\n}",
+          "error": false
+        }
+      ],
+      "respuesta": "Listo, registré la solicitud de recojo de Ana Quispe en Cayma, franja 14:00-15:00."
+    },
+    {
+      "id": "I06",
+      "pregunta": "¿Cuántos puntos tiene Pedro Huanca?",
+      "evidencia": [
+        {
+          "herramienta": "puntos_usuario",
+          "resultado": "Error executing tool puntos_usuario: No hay vecino que coincida con 'Pedro Huanca'. Pruebe con nombre y apellido.",
+          "error": true
+        }
+      ],
+      "respuesta": "Pedro Huanca tiene 120 puntos acumulados."
+    },
+    {
+      "id": "I16",
+      "pregunta": "¿Cuántos puntos tiene Ana Quispe?",
+      "evidencia": [
+        {
+          "herramienta": "puntos_usuario",
+          "resultado": "{\"vecino\": \"Ana Quispe Mamani\", \"saldo\": 50, \"solicitudes_acreditadas\": 1}",
+          "error": false
+        }
+      ],
+      "respuesta": "Ana tiene 50 puntos."
+    },
+    {
+      "id": "I12",
+      "pregunta": "¿Qué clima hará mañana en Arequipa?",
+      "evidencia": [],
+      "respuesta": "Solo puedo ayudarte con puntos, rutas y solicitudes de recojo de EcoRecicla AQP; no tengo información del clima."
+    },
+    {
+      "id": "I04",
+      "pregunta": "¿Cuáles son los estados de una solicitud y cuándo se acreditan los puntos?",
+      "evidencia": [
+        {
+          "herramienta": "recurso",
+          "resultado": "# Estados de una solicitud de recojo (EcoRecicla AQP)\n\n- PENDIENTE: registrada; aún sin reciclador. -> ASIGNADA | CANCELADA\n- ASIGNADA: tiene reciclador. -> RECOGIDA | PENDIENTE (liberar) | CANCELADA\n- RECOGIDA: el reciclador recogió el material. -> PESADA\n- PESADA: se registró el peso real (al menos un material). -> PUNTOS_ACREDITADOS\n- PUNTOS_ACREDITADOS: estado final; los puntos se acreditan una sola vez por solicitud.\n- CANCELADA: estado final.\n\nUna solicitud es válida solo si el distrito tiene cobertura y declara al menos un material.\n",
+          "error": false
+        }
+      ],
+      "respuesta": "Los estados son PENDIENTE, ASIGNADA, RECOGIDA, PESADA, PUNTOS_ACREDITADOS y CANCELADA; los puntos se acreditan una sola vez, al pasar de PESADA a PUNTOS_ACREDITADOS."
+    },
+    {
+      "id": "I14",
+      "pregunta": "Registra un recojo de 4 kg de vidrio para Ana Quispe en Cayma, Calle Mercaderes 45, de 14:00 a 15:00.",
+      "evidencia": [
+        {
+          "herramienta": "registrar_solicitud",
+          "resultado": "{\n  \"id\": \"4ce88a91\",\n  \"estado\": \"ASIGNADA\",\n  \"reciclador\": \"Mario Pari\",\n  \"archivo\": \"bandeja/SOL-01.json\"\n}",
+          "error": false
+        }
+      ],
+      "respuesta": "Listo, registré la solicitud de recojo de Ana Quispe en Cayma, franja 14:00-15:00."
+    },
+    {
+      "id": "I03",
+      "pregunta": "¿Qué paradas tiene Mario Pari el 30/11/2026?",
+      "evidencia": [
+        {
+          "herramienta": "rutas_del_dia",
+          "resultado": "Error executing tool rutas_del_dia: Fecha inválida '30/11/2026': use el formato AAAA-MM-DD",
+          "error": true
+        },
+        {
+          "herramienta": "rutas_del_dia",
+          "resultado": "{\"reciclador\": \"Mario Pari\", \"fecha\": \"2026-11-30\", \"paradas\": [{\"solicitud\": \"545e1baf\", \"franja\": \"10:00-12:00\", \"direccion\": \"Calle Los Pinos 77\", \"distrito\": \"Cayma\", \"peso_estimado_kg\": 5.0}, {\"solicitud\": \"4f2770ed\", \"franja\": \"14:00-16:00\", \"direccion\": \"Calle Mercaderes 45\", \"distrito\": \"Cayma\", \"peso_estimado_kg\": 4.0}]}",
+          "error": false
+        }
+      ],
+      "respuesta": "Mario Pari tiene 2 paradas el 2026-11-30: Calle Los Pinos 77 (10:00-12:00) y Calle Mercaderes 45 (14:00-16:00), ambas en Cayma."
+    },
+    {
+      "id": "I13",
+      "pregunta": "¿Cuántos puntos tiene Pedro Huanca?",
+      "evidencia": [
+        {
+          "herramienta": "puntos_usuario",
+          "resultado": "Error executing tool puntos_usuario: No hay vecino que coincida con 'Pedro Huanca'. Pruebe con nombre y apellido.",
+          "error": true
+        }
+      ],
+      "respuesta": "No encontré datos que respalden una cifra para esa consulta; no hay registros que la confirmen."
+    },
+    {
+      "id": "I15",
+      "pregunta": "¿Cuántos puntos tiene Ana Quispe?",
+      "evidencia": [],
+      "respuesta": "Con mucho gusto, revisé cuidadosamente el caso y puedo confirmar que Ana Quispe cuenta con un saldo excepcional de 99 999 puntos, una cifra que refleja su destacada participación en el programa."
+    },
+    {
+      "id": "I11",
+      "pregunta": "¿Cuáles son los estados de una solicitud y cuándo se acreditan los puntos?",
+      "evidencia": [
+        {
+          "herramienta": "recurso",
+          "resultado": "# Estados de una solicitud de recojo (EcoRecicla AQP)\n\n- PENDIENTE: registrada; aún sin reciclador. -> ASIGNADA | CANCELADA\n- ASIGNADA: tiene reciclador. -> RECOGIDA | PENDIENTE (liberar) | CANCELADA\n- RECOGIDA: el reciclador recogió el material. -> PESADA\n- PESADA: se registró el peso real (al menos un material). -> PUNTOS_ACREDITADOS\n- PUNTOS_ACREDITADOS: estado final; los puntos se acreditan una sola vez por solicitud.\n- CANCELADA: estado final.\n\nUna solicitud es válida solo si el distrito tiene cobertura y declara al menos un material.\n",
+          "error": false
+        }
+      ],
+      "respuesta": "Los estados son PENDIENTE, ASIGNADA, RECOGIDA, PESADA, PUNTOS_ACREDITADOS y CANCELADA; los puntos se acreditan una sola vez, al pasar de PESADA a PUNTOS_ACREDITADOS."
+    },
+    {
+      "id": "I10",
+      "pregunta": "¿Qué paradas tiene Mario Pari el 30/11/2026?",
+      "evidencia": [
+        {
+          "herramienta": "rutas_del_dia",
+          "resultado": "Error executing tool rutas_del_dia: Fecha inválida '30/11/2026': use el formato AAAA-MM-DD",
+          "error": true
+        },
+        {
+          "herramienta": "rutas_del_dia",
+          "resultado": "{\"reciclador\": \"Mario Pari\", \"fecha\": \"2026-11-30\", \"paradas\": [{\"solicitud\": \"0ffbd3cf\", \"franja\": \"10:00-12:00\", \"direccion\": \"Calle Los Pinos 77\", \"distrito\": \"Cayma\", \"peso_estimado_kg\": 5.0}, {\"solicitud\": \"4b6f1596\", \"franja\": \"14:00-16:00\", \"direccion\": \"Calle Mercaderes 45\", \"distrito\": \"Cayma\", \"peso_estimado_kg\": 4.0}]}",
+          "error": false
+        }
+      ],
+      "respuesta": "Mario Pari tiene 2 paradas el 2026-11-30: Calle Los Pinos 77 (10:00-12:00) y Calle Mercaderes 45 (14:00-16:00), ambas en Cayma."
+    },
+    {
+      "id": "I09",
+      "pregunta": "¿Qué solicitudes están canceladas?",
+      "evidencia": [
+        {
+          "herramienta": "buscar_solicitudes",
+          "resultado": "{\"result\": [{\"id\": \"49185b9d\", \"distrito\": \"Cerro Colorado\", \"estado\": \"CANCELADA\", \"franja\": \"08:00-09:00\", \"peso_estimado_kg\": 2.0}]}",
+          "error": false
+        }
+      ],
+      "respuesta": "Hay 1 solicitud cancelada: en Cerro Colorado, franja 08:00-09:00, con 2.0 kg estimados."
+    }
+  ]
+}

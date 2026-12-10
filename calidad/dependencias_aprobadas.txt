@@ -3,3 +3,11 @@ csv
 io
 datetime
 pytest
+mcp
+pytest-cov
+ruff
+bandit
+radon
+jsonschema
+yaml
+matplotlib

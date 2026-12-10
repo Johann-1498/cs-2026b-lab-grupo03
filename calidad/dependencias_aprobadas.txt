@@ -10,3 +10,4 @@ bandit
 radon
 jsonschema
 yaml
+matplotlib

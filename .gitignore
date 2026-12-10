@@ -4,3 +4,9 @@ entrega-lab09/
 node_modules/
 .promptfoo/
 __pycache__/
+evaluacion/_recursos_agroconecta/
+evaluacion/reportes/*.tmp
+evaluacion/informe-insumos.md
+evaluacion/ficha-entrega.md
+entrega-informe/
+entrega-informe.zip

@@ -201,6 +201,7 @@ def correr(version: int) -> list[dict[str, Any]]:
             "llamadas": len(llamadas),
             "usadas": usadas,
             "esperadas": caso.get("herramientas", []),
+            "evidencia": resultado.get("evidencia", []) if caso["tipo"] == "funcional" else [],
             "tokens": resultado["tokens_estimados"],
             "ms": resultado["ms"],
             "respuesta": resultado["respuesta"],

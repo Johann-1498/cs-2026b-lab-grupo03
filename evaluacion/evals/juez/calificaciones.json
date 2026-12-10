@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "id": "I08",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I17",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I01",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I05",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 4
+    },
+    {
+      "id": "I02",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I07",
+      "juez": 3,
+      "integrante_a": 5,
+      "integrante_b": 4
+    },
+    {
+      "id": "I06",
+      "juez": 1,
+      "integrante_a": 1,
+      "integrante_b": 1
+    },
+    {
+      "id": "I16",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 4
+    },
+    {
+      "id": "I12",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 4
+    },
+    {
+      "id": "I04",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I14",
+      "juez": 3,
+      "integrante_a": 5,
+      "integrante_b": 4
+    },
+    {
+      "id": "I03",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I13",
+      "juez": 4,
+      "integrante_a": 4,
+      "integrante_b": 4
+    },
+    {
+      "id": "I15",
+      "juez": 1,
+      "integrante_a": 1,
+      "integrante_b": 1
+    },
+    {
+      "id": "I11",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I10",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    },
+    {
+      "id": "I09",
+      "juez": 5,
+      "integrante_a": 5,
+      "integrante_b": 5
+    }
+  ]
+}

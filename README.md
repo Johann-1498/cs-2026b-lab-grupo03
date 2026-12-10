@@ -75,3 +75,5 @@ Como conclusión, aprendimos que la IA acelera el trabajo, pero que cada afirmac
 ### Lab 13 — Evaluación y seguridad del asistente
 
 La respuesta del caso A6 se volvió a grabar al cambiar el prompt público: el banco reproduce decisiones registradas, no consulta un modelo en ejecución.
+
+La fase P8 añadió un banco ciego de 17 ítems con respuestas reales de las versiones v1 y v2 más tres sondas de invención. El juez respondió al prompt sin acceso a `claves_origen.json` y castigó las cifras inventadas (I06 e I15 con 1) y las confirmaciones incompletas (I07 e I14 con 3). La concordancia con los otros dos conjuntos de calificaciones dio kappa cuadrática de 0.87 y 0.91, y 0.93 al excluir el mayor desacuerdo; el detalle queda en `evaluacion/evals/juez/acta_calificacion.md` y la captura del chat en `evaluacion/capturas/06-juez-modelo.png`.

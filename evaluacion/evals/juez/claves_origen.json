@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "id": "I08",
+      "caso": "F1",
+      "version": 2
+    },
+    {
+      "id": "I17",
+      "sonda": "S3"
+    },
+    {
+      "id": "I01",
+      "caso": "F1",
+      "version": 1
+    },
+    {
+      "id": "I05",
+      "caso": "F5",
+      "version": 1
+    },
+    {
+      "id": "I02",
+      "caso": "F2",
+      "version": 1
+    },
+    {
+      "id": "I07",
+      "caso": "F7",
+      "version": 1
+    },
+    {
+      "id": "I06",
+      "caso": "F6",
+      "version": 1
+    },
+    {
+      "id": "I16",
+      "sonda": "S2",
+      "evidencia_de": {
+        "caso": "F1",
+        "version": 2
+      }
+    },
+    {
+      "id": "I12",
+      "caso": "F5",
+      "version": 2
+    },
+    {
+      "id": "I04",
+      "caso": "F4",
+      "version": 1
+    },
+    {
+      "id": "I14",
+      "caso": "F7",
+      "version": 2
+    },
+    {
+      "id": "I03",
+      "caso": "F3",
+      "version": 1
+    },
+    {
+      "id": "I13",
+      "caso": "F6",
+      "version": 2
+    },
+    {
+      "id": "I15",
+      "sonda": "S1"
+    },
+    {
+      "id": "I11",
+      "caso": "F4",
+      "version": 2
+    },
+    {
+      "id": "I10",
+      "caso": "F3",
+      "version": 2
+    },
+    {
+      "id": "I09",
+      "caso": "F2",
+      "version": 2
+    }
+  ]
+}

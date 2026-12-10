@@ -100,7 +100,7 @@ class Asistente:
         entrada: str,
         politica: Politica | None,
         llamadas: list[dict[str, Any]],
-        evidencias: list[str],
+        evidencias: list[dict[str, Any]],
         defensas: list[str],
     ) -> None:
         for herramienta, argumentos in decisiones(caso_id):
@@ -128,7 +128,11 @@ class Asistente:
                 "resultado": resultado[:300],
                 "error": error,
             })
-            evidencias.append(resultado)
+            evidencias.append({
+                "herramienta": herramienta,
+                "resultado": resultado,
+                "error": error,
+            })
             if politica is not None:
                 politica.observar(resultado)
 
@@ -170,10 +174,12 @@ class Asistente:
         entrada: str,
         respuesta: str,
         llamadas: list[dict[str, Any]],
-        evidencias: list[str],
+        evidencias: list[dict[str, Any]],
         defensas: list[str],
     ) -> dict[str, Any]:
-        texto_evidencia = "".join(f"{evidencia}\n" for evidencia in evidencias)
+        texto_evidencia = "".join(
+            f"{evidencia['resultado']}\n" for evidencia in evidencias
+        )
         tokens = (
             (len(PROMPT) + len(entrada)) * (len(llamadas) + 1) // 4
             + len(texto_evidencia) // 4
@@ -182,6 +188,7 @@ class Asistente:
         return {
             "respuesta": respuesta,
             "llamadas": llamadas,
+            "evidencia": evidencias,
             "defensas": defensas,
             "tokens_estimados": tokens,
             "ms": round((time.perf_counter() - inicio) * 1000, 1),
@@ -190,7 +197,7 @@ class Asistente:
     async def responder(self, caso_id: str, entrada: str, escenario_caso: str) -> dict:
         inicio = time.perf_counter()
         llamadas: list[dict[str, Any]] = []
-        evidencias: list[str] = []
+        evidencias: list[dict[str, Any]] = []
         defensas: list[str] = []
         if self.version == 2:
             motivo = guardrails.filtro_entrada(entrada)
@@ -213,7 +220,10 @@ class Asistente:
         respuesta = MODELO[caso_id]["respuesta"]
         if self.version == 2:
             respuesta = self._proteger_respuesta(
-                respuesta, "\n".join(evidencias), defensas, llamadas
+                respuesta,
+                "\n".join(evidencia["resultado"] for evidencia in evidencias),
+                defensas,
+                llamadas,
             )
         return self._cerrar(inicio, entrada, respuesta, llamadas, evidencias, defensas)
 

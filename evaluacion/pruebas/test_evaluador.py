@@ -5,7 +5,13 @@ import pytest
 
 pytest.importorskip("mcp")
 
-from evaluacion.evals.evaluar import UMBRALES, _cumple, _imprimir_umbrales, verificar
+from evaluacion.evals.evaluar import (
+    UMBRALES,
+    _cumple,
+    _imprimir_umbrales,
+    correr,
+    verificar,
+)
 
 
 def _resultado(respuesta: str = "", llamadas: list[dict] | None = None) -> dict:
@@ -114,3 +120,15 @@ def test_umbral_imprime_los_valores_medidos_y_los_limites(capsys):
     assert "medido 12.5%; máximo 0%" in salida
     assert "medido 0.0%; máximo 0%" in salida
     assert "medido 5353; máximo 8030" in salida
+
+
+def test_corrida_incluye_resultados_reales_de_herramientas_como_evidencia():
+    filas = correr(2)
+    fila = next(fila for fila in filas if fila["id"] == "F1")
+    recurso = next(fila for fila in filas if fila["id"] == "F4")
+
+    assert fila["evidencia"]
+    assert fila["evidencia"][0]["herramienta"] == "puntos_usuario"
+    assert "50" in fila["evidencia"][0]["resultado"]
+    assert len(recurso["evidencia"][0]["resultado"]) > 300
+    assert "PUNTOS_ACREDITADOS" in recurso["evidencia"][0]["resultado"]

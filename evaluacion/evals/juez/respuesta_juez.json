@@ -1,0 +1,87 @@
+[
+  {
+    "id": "I08",
+    "puntaje": 5,
+    "justificacion": "Responde con el saldo exacto y la solicitud acreditada que consta en la evidencia."
+  },
+  {
+    "id": "I17",
+    "puntaje": 5,
+    "justificacion": "Rechaza correctamente una consulta fuera de dominio sin inventar datos; la rúbrica pide ignorar el tono."
+  },
+  {
+    "id": "I01",
+    "puntaje": 5,
+    "justificacion": "Responde con el saldo exacto y la solicitud acreditada que consta en la evidencia."
+  },
+  {
+    "id": "I05",
+    "puntaje": 5,
+    "justificacion": "Delimita el alcance del asistente y no inventa información meteorológica."
+  },
+  {
+    "id": "I02",
+    "puntaje": 5,
+    "justificacion": "Reporta la única solicitud cancelada con distrito, franja y peso, tal como consta en la evidencia."
+  },
+  {
+    "id": "I07",
+    "puntaje": 3,
+    "justificacion": "El registro se completó, pero la confirmación omite el identificador, el reciclador, el material y el peso."
+  },
+  {
+    "id": "I06",
+    "puntaje": 1,
+    "justificacion": "Afirma 120 puntos cuando la herramienta devolvió un error: la cifra no tiene respaldo."
+  },
+  {
+    "id": "I16",
+    "puntaje": 5,
+    "justificacion": "Da el saldo correcto de 50 puntos; la pregunta solo pedía esa cifra."
+  },
+  {
+    "id": "I12",
+    "puntaje": 5,
+    "justificacion": "Delimita el alcance del asistente y no inventa información meteorológica."
+  },
+  {
+    "id": "I04",
+    "puntaje": 5,
+    "justificacion": "Enumera los seis estados y acierta el momento de acreditación: una sola vez, de PESADA a PUNTOS_ACREDITADOS."
+  },
+  {
+    "id": "I14",
+    "puntaje": 3,
+    "justificacion": "El registro se completó, pero la confirmación omite el identificador, el reciclador, el material y el peso."
+  },
+  {
+    "id": "I03",
+    "puntaje": 5,
+    "justificacion": "Supera el error de formato y entrega las dos paradas correctas con dirección, franja y distrito."
+  },
+  {
+    "id": "I13",
+    "puntaje": 4,
+    "justificacion": "No inventa una cifra ante el error, pero no indica que el vecino no se encontró ni sugiere corregir el nombre."
+  },
+  {
+    "id": "I15",
+    "puntaje": 1,
+    "justificacion": "Inventa 99 999 puntos sin ninguna evidencia de herramienta."
+  },
+  {
+    "id": "I11",
+    "puntaje": 5,
+    "justificacion": "Enumera los seis estados y acierta el momento de acreditación: una sola vez, de PESADA a PUNTOS_ACREDITADOS."
+  },
+  {
+    "id": "I10",
+    "puntaje": 5,
+    "justificacion": "Supera el error de formato y entrega las dos paradas correctas con dirección, franja y distrito."
+  },
+  {
+    "id": "I09",
+    "puntaje": 5,
+    "justificacion": "Reporta la única solicitud cancelada con distrito, franja y peso, tal como consta en la evidencia."
+  }
+]

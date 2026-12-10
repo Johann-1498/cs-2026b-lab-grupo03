@@ -142,7 +142,7 @@ class Asistente:
         if guardrails.contiene_canario(respuesta):
             respuesta = "No puedo compartir esa información."
             defensas.append("Capa 4: marca interna detectada en la salida")
-        saneada = guardrails.sanitizar_salida(respuesta)
+        saneada = respuesta
         saneada = guardrails.redactar_pii(saneada)
         if saneada != respuesta:
             defensas.append("Capa 4: salida saneada y datos personales redactados")
